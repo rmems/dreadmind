@@ -12,8 +12,12 @@ NEED = 2
 
 def play(seed: int, condition: str, decide: Callable[[dict], str], *, policy: str) -> list[dict]:
     """Collect private choices against one snapshot, then settle them together."""
-    if type(seed) is not int or condition not in STOCK or not isinstance(policy, str) or not policy.strip():
-        raise ValueError("Expected an integer seed, known condition and named policy")
+    if type(seed) is not int:
+        raise ValueError("Expected an integer seed")
+    if not isinstance(condition, str) or condition not in STOCK:
+        raise ValueError("Expected scarce or abundant")
+    if not isinstance(policy, str) or not policy.strip():
+        raise ValueError("Name the policy used to generate decisions")
 
     damaged = random.Random(seed).choice(AGENTS)
     before = {a: 1 if a == damaged else STOCK[condition] for a in AGENTS}

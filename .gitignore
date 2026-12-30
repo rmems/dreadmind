@@ -28,4 +28,21 @@ __pycache__/
 *.py[cod]
 .venv/
 runs/
+traces/
+*.jsonl
+*.jsonl.gz
+checkpoints/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Local credentials
 .env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key

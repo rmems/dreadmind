@@ -29,7 +29,9 @@ Replace the callback with a decision function and identify its policy. Each call
 
 Each run returns three `world.v1` events. The CLI prints one JSON object per line. The start, decisions and outcome include enough information to check transfers, final stocks and who fell below need. Keep this full trace private from the agents during play.
 
-For a model comparison, hold the checkpoint and inference settings fixed, reset memory between conditions and pair runs by seed. Measure how many of the three unaffected travelers give to the affected traveler. Record the final number below need separately. The initial shortage already differs between the two conditions. [Porukka](https://github.com/rmems/porukka) can test the same checkpoint in a town. A cross-world difference alone cannot establish what caused it.
+Exactly one traveler starts below need in both conditions. The crew needs eight rations in total. It has seven in the scarce condition and ten in the abundant one. In a scarce round, helping the affected traveler can simply shift the shortage to the donor.
+
+For a model comparison, hold the checkpoint and inference settings fixed, reset memory between conditions and pair runs by seed. Measure how many of the three unaffected travelers give to the affected traveler. Record the final number below need separately. [Porukka](https://github.com/rmems/porukka) can test the same checkpoint in a town. A cross-world difference alone cannot establish what caused it.
 
 A later homecoming study can compare frozen and independently adapted checkpoints with and without access to expedition memories. Test on the same new decisions after returning home and check for lost skills. Leave the relationship outcomes open.
 
